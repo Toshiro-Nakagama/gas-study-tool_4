@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ツール④「高圧ガス販売主任者学習」</title>
+  <style>
+    /* ==========================================================================
+       ベース＆ライトテーマ設定（iOS WebView / スマホ / PC 完全対応）
+       ========================================================================== */
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent-soft: #dbeafe;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       ヘッダー
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-badge {
+      display: inline-block;
+      background-color: var(--bg-accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      width: fit-content;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .btn-copy-url {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-copy-url:hover, .btn-copy-url:active {
+      background-color: var(--accent-hover);
+    }
+
+    /* ==========================================================================
+       メインコンテナ＆4ナビゲーションタブ
+       ========================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background-color: #e2e8f0;
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .nav-tab {
+        font-size: 14px;
+      }
+    }
+
+    .nav-tab.active {
+      background-color: var(--bg-card);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       カード＆共通UIコンポーネント
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 14px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .storage-notice {
+      background-color: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ==========================================================================
+       ダッシュボード・統計グリッド
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stat-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* プログレスバー */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.success {
+      background-color: var(--success);
+    }
+
+    /* 単元別アイテム */
+    .unit-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background-color: var(--bg-subtle);
+    }
+
+    .unit-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .unit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       フォーム・フィルター＆ボタン群
+       ========================================================================== */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .select-box, .input-box {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      min-height: 46px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .mode-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .btn-mode {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      background-color: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 78px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mode:hover, .btn-mode:active {
+      background-color: var(--bg-accent-soft);
+    }
+
+    .btn-mode-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .btn-mode-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      min-height: 46px;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       演習画面（四択・一問一答・暗記カード）
+       ========================================================================== */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-counter {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-mastered {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .pill-review {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .pill-new {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+
+    .question-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .formula-box {
+      background-color: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      margin: 10px 0;
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+
+    /* 四択オプション */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: var(--bg-accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: #064e3b;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ○×ボタン */
+    .ox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ox-btn {
+      padding: 20px 12px;
+      font-size: 24px;
+      font-weight: 900;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .ox-btn span {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ox-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: #064e3b;
+    }
+
+    .ox-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* 暗記カード */
+    .flashcard {
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .flashcard-side-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .flashcard-answer {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      display: none;
+    }
+
+    .flashcard-answer.visible {
+      display: block;
+    }
+
+    /* 解説ボックス */
+    .explanation-box {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .result-banner {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-banner.ok {
+      color: var(--success);
+    }
+
+    .result-banner.ng {
+      color: var(--danger);
+    }
+
+    .explanation-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       問題一覧・検索＆学習ログ＆データ管理
+       ========================================================================== */
+    .question-list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background-color: var(--bg-subtle);
+    }
+
+    .question-list-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .list-exp-detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 14px;
+      display: none;
+    }
+
+    .list-exp-detail.open {
+      display: block;
+    }
+
+    .log-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inline-confirm {
+      background-color: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .inline-confirm.visible {
+      display: block;
+    }
+
+    /* フッター */
+    .app-footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    sub, sup {
+      font-size: 75%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.25em; }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="app-title-group">
+        <span class="app-badge">第一種販売｜2. 保安管理技術（全36問）</span>
+        <h1 class="app-title">ツール④「高圧ガス販売主任者学習」</h1>
+      </div>
+      <button type="button" class="btn-copy-url" id="btnCopyUrl" onclick="copyCurrentUrl()">
+        <span>🔗 ツールURLをコピー</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ストレージ警告バナー（制限環境時のみ表示） -->
+    <div id="storageNotice" class="storage-notice">
+      ⚠️ 現在のプレビュー環境ではブラウザのローカル保存が制限されているため、一時メモリで動作しています。別の端末・ブラウザへ進捗を引き継ぐ場合は「進捗ログ保存・復元」タブからJSONデータを出力して保存してください。
+    </div>
+
+    <!-- 4つのメインタブ切替 -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" id="tab-dashboard" onclick="switchTab('dashboard')">📊 ダッシュボード</button>
+      <button type="button" class="nav-tab" id="tab-study" onclick="switchTab('study')">📝 反復演習</button>
+      <button type="button" class="nav-tab" id="tab-list" onclick="switchTab('list')">🔍 問題一覧・検索</button>
+      <button type="button" class="nav-tab" id="tab-manage" onclick="switchTab('manage')">💾 進捗ログ保存・復元</button>
+    </nav>
+
+    <!-- ======================================================================
+         タブ1: ダッシュボード
+         ====================================================================== -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="card">
+        <h2 class="card-title">
+          <span>ツール④「高圧ガス販売主任者学習」 進捗ダッシュボード</span>
+          <button type="button" class="btn btn-primary" style="padding: 8px 14px; min-height: 38px; font-size: 13px;" onclick="switchTab('study')">演習を始める ➔</button>
+        </h2>
+
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>総合習得率（2回連続正解または暗記完了）</span>
+            <span id="dashMasteryText" style="color: var(--success);">0 / 36 問 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="dashMasteryBar" class="progress-fill success" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">習得済み問題数</div>
+            <div class="stat-value" id="dashMasteredCount" style="color: var(--success);">0 / 36</div>
+            <div class="stat-sub">全36問中</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計正答率</div>
+            <div class="stat-value" id="dashAccuracy">0%</div>
+            <div class="stat-sub" id="dashCorrectCount">0 / 0回正解</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">要復習問題数</div>
+            <div class="stat-value" id="dashReviewCount" style="color: var(--danger);">0問</div>
+            <div class="stat-sub">優先復習対象</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">連続学習日数</div>
+            <div class="stat-value" id="dashStreakDays" style="color: var(--warning);">0日</div>
+            <div class="stat-sub" id="dashLastStudy">最終: 未実施</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">演習実施回数</div>
+            <div class="stat-value" id="dashSessionCount">0回</div>
+            <div class="stat-sub">完了セッション</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">単元①〜③ごとの進捗状況</h2>
+        <div id="unitProgressContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">直近の学習履歴ログ</h2>
+        <div id="recentLogsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         タブ2: 反復演習
+         ====================================================================== -->
+    <section id="view-study" class="view-section">
+      <!-- 演習設定カード -->
+      <div id="setupCard" class="card">
+        <h2 class="card-title">反復演習の設定</h2>
+
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="unitFilter" class="filter-label">① 単元フィルター</label>
+            <select id="unitFilter" class="select-box" onchange="updateFilterCount()">
+              <option value="all">全単元（36問）</option>
+              <option value="unit1">① 基礎理論・計算問題（12問）</option>
+              <option value="unit2">② 高圧ガスの性質と危険性（12問）</option>
+              <option value="unit3">③ 材料の性質と腐食・劣化（12問）</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="statusFilter" class="filter-label">② 出題対象</label>
+            <select id="statusFilter" class="select-box" onchange="updateFilterCount()">
+              <option value="all">すべて</option>
+              <option value="unmastered">未習得のみ</option>
+              <option value="review">要復習のみ</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="orderFilter" class="filter-label">③ 出題順</label>
+            <select id="orderFilter" class="select-box">
+              <option value="shuffle">ランダムシャッフル</option>
+              <option value="sequential">順番通り</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="filterInfoText" style="font-size: 13px; color: var(--text-muted); font-weight: 700; margin-bottom: 16px; padding: 10px 12px; background-color: var(--bg-subtle); border-radius: 8px; border: 1px solid var(--border);">
+          対象問題数：36問
+        </div>
+
+        <div class="filter-group" style="margin-bottom: 0;">
+          <span class="filter-label">④ 演習モードを選択してスタート</span>
+          <div class="mode-grid">
+            <button type="button" class="btn-mode" onclick="startSession('choice')">
+              <div class="btn-mode-title">🎯 四択演習（選択肢シャッフル）</div>
+              <div class="btn-mode-desc">本試験形式。計算の途中式と重要ポイントを詳しく解説。</div>
+            </button>
+            <button type="button" class="btn-mode" onclick="startSession('ox')">
+              <div class="btn-mode-title">⚡ スピード一問一答（○×）</div>
+              <div class="btn-mode-desc">正誤判定力を短時間で反復強化。2回連続正解で習得済み。</div>
+            </button>
+            <button type="button" class="btn-mode" onclick="startSession('flashcard')">
+              <div class="btn-mode-title">🗂️ 暗記カード</div>
+              <div class="btn-mode-desc">公式・ガス特性・材料適合性を確認し「覚えた」で即習得。</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 演習実行カード -->
+      <div id="quizCard" class="card" style="display: none;">
+        <div class="quiz-topbar">
+          <span id="quizCounter" class="quiz-counter">第 1 / 12 問</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="questionStatusPill" class="status-pill pill-new">未習得</span>
+            <button type="button" class="btn btn-outline" style="padding: 6px 12px; min-height: 36px; font-size: 13px;" onclick="abortSession()">中断して戻る</button>
+          </div>
+        </div>
+
+        <div id="questionUnitTag" class="question-tag">単元名</div>
+        <div id="questionText" class="question-text">問題文</div>
+
+        <!-- モード1: 四択コンテナ -->
+        <div id="choiceArea" class="options-list" style="display: none;"></div>
+
+        <!-- モード2: ○×コンテナ -->
+        <div id="oxArea" class="ox-grid" style="display: none;">
+          <button type="button" class="ox-btn" id="btnOxTrue" onclick="submitOxAnswer(true)">
+            ⭕<span>正しい (○)</span>
+          </button>
+          <button type="button" class="ox-btn" id="btnOxFalse" onclick="submitOxAnswer(false)">
+            ❌<span>誤り (×)</span>
+          </button>
+        </div>
+
+        <!-- モード3: 暗記カードコンテナ -->
+        <div id="flashcardArea" style="display: none;">
+          <div class="flashcard" onclick="revealFlashcard()">
+            <div class="flashcard-side-label">タップして解答・公式・重要ポイントを確認 👇</div>
+            <div id="flashcardFront" style="font-size: 16px; font-weight: 700;"></div>
+            <div id="flashcardBack" class="flashcard-answer">
+              <div class="flashcard-side-label" style="color: var(--success);">解答・解説</div>
+              <div id="flashcardAnswerText" style="font-weight: 800; font-size: 16px; margin-bottom: 8px;"></div>
+              <div id="flashcardExpText" style="font-size: 14px; color: var(--text-main);"></div>
+            </div>
+          </div>
+          <div id="flashcardButtons" class="ox-grid" style="display: none;">
+            <button type="button" class="btn btn-danger" onclick="submitFlashcard(false)">🔄 まだ不安（要復習）</button>
+            <button type="button" class="btn btn-success" onclick="submitFlashcard(true)">✅ 覚えた（習得済み）</button>
+          </div>
+        </div>
+
+        <!-- 解説＆次へボタン -->
+        <div id="explanationBox" class="explanation-box">
+          <div id="resultBanner" class="result-banner"></div>
+          <div id="explanationText" class="explanation-text"></div>
+        </div>
+
+        <button type="button" id="btnNextQuestion" class="btn btn-primary btn-block" style="display: none;" onclick="nextQuestion()">
+          次の問題へ進む ➔
+        </button>
+      </div>
+
+      <!-- セッション完了サマリーカード -->
+      <div id="summaryCard" class="card" style="display: none;">
+        <h2 class="card-title">🎉 演習セッション完了！</h2>
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="stat-box">
+            <div class="stat-label">今回の出題数</div>
+            <div class="stat-value" id="sumTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">正解・習得数</div>
+            <div class="stat-value" id="sumCorrect" style="color: var(--success);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">今回の正答率</div>
+            <div class="stat-value" id="sumRate">0%</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" style="flex: 1;" onclick="returnToSetup()">条件選択へ戻る</button>
+          <button type="button" class="btn btn-danger" style="flex: 1;" onclick="startWeakFromSummary()">🔥 今回間違えた問題だけ復習</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         タブ3: 問題一覧・検索
+         ====================================================================== -->
+    <section id="view-list" class="view-section">
+      <div class="card">
+        <h2 class="card-title">問題一覧・キーワード検索（全36問）</h2>
+        <div class="filter-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="filter-group">
+            <label for="searchKeyword" class="filter-label">キーワード検索</label>
+            <input type="text" id="searchKeyword" class="input-box" placeholder="例：ボイル、アセチレン、低温脆性、SCC..." oninput="renderQuestionList()">
+          </div>
+          <div class="filter-group">
+            <label for="listUnitFilter" class="filter-label">単元・ステータス絞り込み</label>
+            <select id="listUnitFilter" class="select-box" onchange="renderQuestionList()">
+              <option value="all">すべて表示（36問）</option>
+              <option value="unit1">① 基礎理論・計算問題</option>
+              <option value="unit2">② 高圧ガスの性質と危険性</option>
+              <option value="unit3">③ 材料の性質と腐食・劣化</option>
+              <option value="mastered">★ 習得済みのみ</option>
+              <option value="review">要復習のみ</option>
+              <option value="unmastered">未習得のみ</option>
+            </select>
+          </div>
+        </div>
+        <div id="listCountLabel" style="font-size: 13px; color: var(--text-muted); font-weight: 700; margin-bottom: 12px;">
+          表示件数：36問
+        </div>
+        <div id="questionListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         タブ4: 進捗ログ保存・復元
+         ====================================================================== -->
+    <section id="view-manage" class="view-section">
+      <div class="card">
+        <h2 class="card-title">進捗データのエクスポート・インポート（JSON）</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">
+          学習履歴のバックアップや、別端末・別ブラウザへのデータ移行に使用できます。JSONファイルでの保存・読込、またはテキスト貼り付けでの上書き／マージ復元に対応しています。
+        </p>
+
+        <div class="btn-row" style="margin-bottom: 8px;">
+          <button type="button" class="btn btn-primary" onclick="exportProgressJson()">📤 JSONを表示＆コピー</button>
+          <button type="button" class="btn btn-outline" onclick="downloadProgressFile()">⬇️ JSONファイルをダウンロード</button>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label for="jsonFileInput" class="filter-label" style="display: block; margin-bottom: 6px;">JSONファイルから読み込む：</label>
+          <input type="file" id="jsonFileInput" accept=".json,application/json" onchange="handleJsonFileUpload(event)" style="font-size: 14px;">
+        </div>
+
+        <textarea id="jsonArea" class="backup-textarea" placeholder="ここに進捗データ（JSON）が出力されます。復元時はここにJSONを貼り付けて下のボタンを押してください。"></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" onclick="importProgressJson('overwrite')">📥 JSONを上書き復元</button>
+          <button type="button" class="btn btn-primary" onclick="importProgressJson('merge')">🔀 現在の進捗とマージ復元</button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 18px 0;">
+
+        <h3 style="font-size: 15px; margin: 0 0 8px 0; color: var(--danger);">学習進捗のリセット</h3>
+        <button type="button" class="btn btn-outline" style="color: var(--danger); border-color: #fca5a5;" onclick="toggleResetConfirm(true)">
+          🗑️ すべての学習進捗とログをリセットする
+        </button>
+
+        <div id="resetConfirmBox" class="inline-confirm">
+          <p style="margin: 0 0 10px 0; font-size: 14px; font-weight: 700; color: #7f1d1d;">
+            本当にすべての習得状況・正答率・学習ログを削除しますか？この操作は取り消せません。
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" onclick="executeResetProgress()">はい、完全にリセットする</button>
+            <button type="button" class="btn btn-outline" onclick="toggleResetConfirm(false)">キャンセル</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="app-footer">
+    ツール④「高圧ガス販売主任者学習」｜第一種販売 2. 保安管理技術（全36問反復演習）
+  </footer>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. セーフティストレージ層（独立ストレージキー＋インメモリ自動フォールバック）
+       ========================================================================== */
+    const STORAGE_KEY = 'koho_gas_tool4_hoan_progress_v1';
+    let memoryFallbackStore = {};
+
+    const SafeStorage = {
+      getItem: function(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          const notice = document.getElementById('storageNotice');
+          if (notice) notice.style.display = 'block';
+          return memoryFallbackStore[key] || null;
+        }
+      },
+      setItem: function(key, value) {
+        memoryFallbackStore[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          const notice = document.getElementById('storageNotice');
+          if (notice) notice.style.display = 'block';
+        }
+      }
+    };
+
+    /* ==========================================================================
+       2. 問題データベース（全36問：単元① 12問 ＋ 単元② 12問 ＋ 単元③ 12問）
+       ========================================================================== */
+    const QUESTIONS = [
+      // ------------------------------------------------------------------------
+      // 単元①：基礎理論・計算問題（12問）
+      // ------------------------------------------------------------------------
+      {
+        id: 't4_u1_01',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: 'SI単位系（Pa, MPa, kPa, J, W）の換算',
+        question: 'SI単位系における圧力・仕事（エネルギー）・仕事率（動力）の単位換算として、正しいものはどれか。',
+        options: [
+          '1 MPa ＝ 1,000 kPa ＝ 10<sup>6</sup> Pa であり、1 W ＝ 1 J/s である。',
+          '1 MPa ＝ 100 kPa ＝ 10<sup>5</sup> Pa であり、1 W ＝ 1 J/min である。',
+          '仕事（熱量・エネルギー）のSI単位は W（ワット）で、仕事率のSI単位は J（ジュール）である。',
+          '1 kPa ＝ 100 Pa であり、1 MJ ＝ 100 kJ である。'
+        ],
+        answerIndex: 0,
+        statement: 'SI単位系において、1 MPa は 1,000 kPa（10<sup>6</sup> Pa）に等しく、仕事率 1 W は 1秒間に 1 J の仕事をする割合（1 J/s）を表す。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>SI接頭語の「k（キロ）」は 10<sup>3</sup>（1,000倍）、「M（メガ）」は 10<sup>6</sup>（100万倍）です。<div class="formula-box">・圧力：1 MPa ＝ 1,000 kPa ＝ 1,000,000 Pa（10<sup>6</sup> Pa）<br>・仕事・熱量：J（ジュール）、1 kJ ＝ 1,000 J<br>・仕事率・電力：W（ワット）＝ 1 J/s（1秒あたりのジュール）</div>'
+      },
+      {
+        id: 't4_u1_02',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '絶対圧力とゲージ圧力（P_絶 = P_ゲ + 0.1013 MPa）',
+        question: '標準大気圧（0.1013 MPa）のもとで、高圧ガス容器に取り付けたブルドン管圧力計の指示値（ゲージ圧力）が 1.40 MPa を示しているとき、容器内の絶対圧力はいくらか。',
+        options: [
+          '1.5013 MPa',
+          '1.2987 MPa',
+          '1.4000 MPa',
+          '0.1418 MPa'
+        ],
+        answerIndex: 0,
+        statement: 'ゲージ圧力が 1.40 MPa のとき、標準大気圧（0.1013 MPa）のもとでの絶対圧力は 1.2987 MPa である。',
+        isTrue: false,
+        explanation: '<strong>【計算の途中式】</strong><br>圧力計が示す「ゲージ圧力（P<sub>ゲ</sub>）」は、大気圧をゼロ基準とした差圧です。絶対圧力（P<sub>絶</sub>）を求めるには大気圧を加えます。<div class="formula-box">P<sub>絶</sub> ＝ P<sub>ゲ</sub> ＋ 大気圧<br>P<sub>絶</sub> ＝ 1.40 MPa ＋ 0.1013 MPa ＝ 1.5013 MPa</div>※ボイル・シャルルの法則や状態方程式に代入する際は、必ず絶対圧力を使用します。'
+      },
+      {
+        id: 't4_u1_03',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: 'セルシウス温度と絶対温度（T = t + 273.15 K）',
+        question: 'セルシウス温度 －23 ℃ を絶対温度（K）に換算した値として、最も適切なものはどれか。（ただし 0 ℃ ＝ 273.15 K とする）',
+        options: [
+          '250.15 K',
+          '296.15 K',
+          '－250.15 K',
+          '273.15 K'
+        ],
+        answerIndex: 0,
+        statement: 'セルシウス温度 t（℃）と絶対温度 T（K）の関係式は T ＝ t ＋ 273.15 で表され、－23 ℃ は 250.15 K となる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>絶対温度 T（K）は、セルシウス温度 t（℃）に 273.15 を足して求めます。<div class="formula-box">T ＝ t ＋ 273.15<br>T ＝ －23 ＋ 273.15 ＝ 250.15 K</div>試験の計算問題では、問題文に「0 ℃ ＝ 273 K とする」と指定されることも多く、その場合は T ＝ －23 ＋ 273 ＝ 250 K として計算します。'
+      },
+      {
+        id: 't4_u1_04',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: 'ボイル・シャルルの法則（P1V1/T1 = P2V2/T2）',
+        question: '温度 27 ℃、絶対圧力 0.30 MPa で体積が 40 L の理想気体を、温度 127 ℃、絶対圧力 0.60 MPa に変化させたとき、気体の体積は何 L になるか。（ただし 0 ℃ ＝ 273 K とする）',
+        options: [
+          '26.7 L',
+          '15.0 L',
+          '60.0 L',
+          '94.1 L'
+        ],
+        answerIndex: 0,
+        statement: 'ボイル・シャルルの法則（P<sub>1</sub>V<sub>1</sub> / T<sub>1</sub> ＝ P<sub>2</sub>V<sub>2</sub> / T<sub>2</sub>）を適用する際は、温度を必ず絶対温度（K）に変換して代入する。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>ボイル・シャルルの法則に、絶対圧力と絶対温度（T ＝ t ＋ 273）を代入します。<div class="formula-box">T<sub>1</sub> ＝ 27 ＋ 273 ＝ 300 K、T<sub>2</sub> ＝ 127 ＋ 273 ＝ 400 K<br>(P<sub>1</sub> × V<sub>1</sub>) / T<sub>1</sub> ＝ (P<sub>2</sub> × V<sub>2</sub>) / T<sub>2</sub><br>(0.30 × 40) / 300 ＝ (0.60 × V<sub>2</sub>) / 400<br>0.04 ＝ 0.0015 × V<sub>2</sub><br>V<sub>2</sub> ＝ 0.04 ÷ 0.0015 ≒ 26.67 L ≒ 26.7 L</div>'
+      },
+      {
+        id: 't4_u1_05',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '理想気体の状態方程式（PV = nRT = (w/M)RT）',
+        question: '内容積 41.55 L の耐圧容器に、窒素（N<sub>2</sub>、分子量 28）が 560 g 入っている。容器内の温度が 27 ℃（300 K）のとき、容器内の絶対圧力は何 MPa か。（気体定数 R ＝ 8.31 × 10<sup>－3</sup> MPa・L/(mol・K) とする）',
+        options: [
+          '1.20 MPa',
+          '0.60 MPa',
+          '2.40 MPa',
+          '3.36 MPa'
+        ],
+        answerIndex: 0,
+        statement: '理想気体の状態方程式 PV ＝ (w / M)RT において、気体定数 R ＝ 8.31 × 10<sup>－3</sup> MPa・L/(mol・K) を用いる場合、圧力 P は MPa、体積 V は L の単位でそのまま代入できる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>理想気体の状態方程式 PV ＝ nRT ＝ (w / M)RT を用います。<div class="formula-box">物質量 n ＝ w / M ＝ 560 g ÷ 28 g/mol ＝ 20 mol<br>P ＝ (n × R × T) / V<br>P ＝ (20 × 8.31 × 10<sup>－3</sup> × 300) / 41.55<br>P ＝ (49.86) / 41.55 ＝ 1.20 MPa</div>R ＝ 8.314 J/(mol・K) を使う場合は V を m<sup>3</sup>（0.04155 m<sup>3</sup>）に直し、得られる P（Pa）を 10<sup>6</sup> で割って MPa にします。'
+      },
+      {
+        id: 't4_u1_06',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: 'ドルトンの分圧の法則',
+        question: 'メタン（CH<sub>4</sub>）2 mol、エタン（C<sub>2</sub>H<sub>6</sub>）3 mol、窒素（N<sub>2</sub>）5 mol からなる混合気体の全圧が 1.50 MPa であるとき、エタンの分圧はいくらか。',
+        options: [
+          '0.45 MPa',
+          '0.30 MPa',
+          '0.75 MPa',
+          '0.50 MPa'
+        ],
+        answerIndex: 0,
+        statement: 'ドルトンの分圧の法則によれば、混合気体中の各成分の分圧は「全圧 × その成分の体積比（モル分率）」で求められる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>ドルトンの分圧の法則により、各成分ガスの分圧は全圧にモル分率（全物質量に対するそのガスの物質量の割合）を掛けて求めます。<div class="formula-box">全物質量 ＝ 2 ＋ 3 ＋ 5 ＝ 10 mol<br>エタンのモル分率 ＝ 3 mol ÷ 10 mol ＝ 0.30<br>エタンの分圧 ＝ 1.50 MPa × 0.30 ＝ 0.45 MPa</div>'
+      },
+      {
+        id: 't4_u1_07',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: 'アボガドロの法則と標準状態体積（22.4 L）',
+        question: '標準状態（0 ℃、101.3 kPa）における二酸化炭素（CO<sub>2</sub>、分子量 44）の密度（g/L）として、最も近いものはどれか。',
+        options: [
+          '約 1.96 g/L',
+          '約 0.51 g/L',
+          '約 1.29 g/L',
+          '約 22.4 g/L'
+        ],
+        answerIndex: 0,
+        statement: 'アボガドロの法則により、標準状態（0 ℃、101.3 kPa）における気体の密度（g/L）は「分子量 M ÷ 22.4」で求められる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>標準状態（0 ℃、101.3 kPa）では、どんな理想気体も 1 mol ＝ 22.4 L の体積を占めます。<div class="formula-box">密度（g/L）＝ 1 molの質量（g）÷ 1 molの体積（L）<br>密度 ＝ 44 ÷ 22.4 ≒ 1.964 g/L ≒ 1.96 g/L</div>空気の平均分子量は約 29（密度 約 1.29 g/L）なので、二酸化炭素は空気より約 1.5 倍重いことがわかります。'
+      },
+      {
+        id: 't4_u1_08',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '液化ガスの充てん量と容器内容積（V = C × W）',
+        question: '内容積 V ＝ 47.0 L の容器に、充てん定数 C ＝ 2.35 の液化プロパンを充てんする場合、法令上許容される最大充てん質量 W は何 kg か。',
+        options: [
+          '20.0 kg',
+          '110.5 kg',
+          '23.5 kg',
+          '47.0 kg'
+        ],
+        answerIndex: 0,
+        statement: '液化ガス容器の内容積 V（L）、充てん質量 W（kg）、充てん定数 C の関係は V ＝ C × W であり、最大充てん質量は W ＝ V ÷ C で計算する。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>液化ガスは温度上昇時に液体が膨張して容器が破裂（液封破裂）するのを防ぐため、気相空間を残すよう充てん定数 C が定められています。<div class="formula-box">V ＝ C × W ➔ W ＝ V ÷ C<br>W ＝ 47.0 L ÷ 2.35 ＝ 20.0 kg</div>'
+      },
+      {
+        id: 't4_u1_09',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '液化ガスがすべて気化した場合の標準状態体積',
+        question: '容器に充てんされた液化プロパン（C<sub>3</sub>H<sub>8</sub>、分子量 44）22 kg がすべて気化したとき、標準状態（0 ℃、101.3 kPa）における気体の体積は何 m<sup>3</sup> か。',
+        options: [
+          '11.2 m<sup>3</sup>',
+          '5.6 m<sup>3</sup>',
+          '22.4 m<sup>3</sup>',
+          '44.8 m<sup>3</sup>'
+        ],
+        answerIndex: 0,
+        statement: '液化プロパン（分子量 44）22 kg が標準状態ですべて気化すると、体積は 22.4 m<sup>3</sup> になる。',
+        isTrue: false,
+        explanation: '<strong>【計算の途中式】</strong><br>22 kg ＝ 22,000 g のプロパンを物質量（mol）に換算し、標準状態のモル体積 22.4 L/mol を掛けます。<div class="formula-box">物質量 n ＝ 22,000 g ÷ 44 g/mol ＝ 500 mol<br>標準状態体積 V ＝ 500 mol × 22.4 L/mol ＝ 11,200 L ＝ 11.2 m<sup>3</sup></div>44 kg（1,000 mol）でちょうど 22.4 m<sup>3</sup> になるため、その半分の 22 kg では 11.2 m<sup>3</sup> です。'
+      },
+      {
+        id: 't4_u1_10',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '燃焼の三要素・燃焼範囲と危険度 H の計算',
+        question: 'ある可燃性ガスの空気中における燃焼範囲が 2.5 vol% ～ 12.5 vol% であるとき、このガスの危険度 H の値はいくらか。',
+        options: [
+          '4.0',
+          '5.0',
+          '0.8',
+          '10.0'
+        ],
+        answerIndex: 0,
+        statement: '燃焼の三要素は「可燃物」「酸素供給体」「点火源」であり、可燃性ガスの危険度 H は燃焼上限界 U と燃焼下限界 L から H ＝ (U － L) / L で求められる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>危険度 H は、燃焼下限界 L に対する燃焼範囲の幅（U － L）の比率で定義されます。<div class="formula-box">H ＝ (U － L) / L<br>H ＝ (12.5 － 2.5) / 2.5 ＝ 10.0 / 2.5 ＝ 4.0</div>燃焼下限界 L が小さく、燃焼範囲が広いガスほど危険度 H が大きくなります。'
+      },
+      {
+        id: 't4_u1_11',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '引火点・発火点・最小着火エネルギー・消炎距離',
+        question: '燃焼の諸特性（引火点・発火点・最小着火エネルギー・消炎距離）に関する記述として、誤っているものはどれか。',
+        options: [
+          '発火点とは、外部から火種（点火源）を近づけたときに燃え始める最低温度のことであり、常に引火点よりも低い温度を示す。',
+          '引火点とは、可燃性液体から発生する蒸気が空気と混合し、点火源を近づけたときに引火する最低の液温のことである。',
+          '最小着火エネルギーとは、燃焼範囲内の混合気に着火させるのに必要な最小の電気火花等のエネルギーであり、一般に化学量論濃度付近で最小となる。',
+          '消炎距離とは、火炎がそれ以上狭い隙間を通過できずに消滅する限界の距離のことであり、フレームアレスタ（火炎逸走防止器）の設計に応用される。'
+        ],
+        answerIndex: 0,
+        statement: '火種（点火源）を近づけなくても自ら発火する最低温度が「発火点」であり、一般に発火点は引火点よりも高い温度である。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>・「引火点」：点火源（火種）を近づけて燃え始める最低温度（例：ガソリン約 －40 ℃、灯油約 40 ℃）。<br>・「発火点（着火点）」：火種がなくても加熱だけで自ら発火する最低温度（例：プロパン約 470 ℃）。<br>したがって<strong>引火点 ＜ 発火点</strong>の関係になります。'
+      },
+      {
+        id: 't4_u1_12',
+        unit: 'unit1',
+        unitName: '① 基礎理論・計算問題',
+        topic: '爆燃と爆轟・分解爆発・ル・シャトリエの式',
+        question: '燃焼下限界が 4.0 vol% の水素 50 vol% と、燃焼下限界が 5.0 vol% のメタン 50 vol% からなる混合ガスの燃焼下限界 L（vol%）として、最も近いものはどれか。（ル・シャトリエの式を用いること）',
+        options: [
+          '約 4.44 vol%',
+          '約 4.50 vol%',
+          '約 2.22 vol%',
+          '約 9.00 vol%'
+        ],
+        answerIndex: 0,
+        statement: '爆轟（デトネーション）は火炎伝播速度が音速を超えて衝撃波を伴う現象であり、混合ガスの燃焼下限界 L はル・シャトリエの式 100 / L ＝ V<sub>1</sub> / L<sub>1</sub> ＋ V<sub>2</sub> / L<sub>2</sub> で求められる。',
+        isTrue: true,
+        explanation: '<strong>【計算の途中式】</strong><br>ル・シャトリエの式に各成分の体積百分率 V（合計100%）と燃焼下限界 L を代入します。<div class="formula-box">100 / L ＝ (V<sub>1</sub> / L<sub>1</sub>) ＋ (V<sub>2</sub> / L<sub>2</sub>)<br>100 / L ＝ (50 / 4.0) ＋ (50 / 5.0) ＝ 12.5 ＋ 10.0 ＝ 22.5<br>L ＝ 100 ÷ 22.5 ≒ 4.44 vol%</div>単純平均（4.50%）よりわずかに低い値になります。なお、アセチレン・エチレン・酸化エチレンは酸素なしでも分解爆発を起こします。'
+      },
+
+      // ------------------------------------------------------------------------
+      // 単元②：高圧ガスの性質と危険性（23品目および主要ガス）（12問）
+      // ------------------------------------------------------------------------
+      {
+        id: 't4_u2_01',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '販売主任者選任が必要な23品目の高圧ガスの範囲と分類',
+        question: '高圧ガス販売主任者の選任が必要となる指定ガス（23品目）に関する記述として、誤っているものはどれか。',
+        options: [
+          '酸素、窒素、アルゴンおよび二酸化炭素は、いずれも販売主任者の選任が必要な23品目に含まれている。',
+          '液化石油ガス、プロパン、ブタン、水素、アセチレン、メタン、エチレンなどの可燃性ガスは23品目に含まれる。',
+          'アンモニア、塩素、一酸化炭素、硫化水素、シアン化水素、酸化エチレン、ホスゲン、亜硫酸ガスは23品目に含まれる。',
+          'モノシラン、ホスフィン、アルシン、ジボラン、セレン化水素、モノゲルマン、ジシランの特殊高圧ガス7品目および三フッ化窒素は23品目に含まれる。'
+        ],
+        answerIndex: 0,
+        statement: '窒素、アルゴン、二酸化炭素、酸素などの一般的な不活性ガスや空気は、販売主任者の選任が必要な23品目には含まれていない。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>販売主任者の選任対象（23品目）は、法令で定められた可燃性ガス・毒性ガス・特殊高圧ガス等です。<br>・<strong>含まれる主なガス（23品目）</strong>：LPガス、プロパン、ブタン、水素、アセチレン、メタン、エチレン、アンモニア、塩素、CO、H<sub>2</sub>S、HCN、酸化エチレン、ホスゲン、SO<sub>2</sub>、三フッ化窒素、特殊高圧ガス7種。<br>・<strong>含まれない主なガス</strong>：酸素、窒素、アルゴン、ヘリウム、二酸化炭素、フルオロカーボン等。'
+      },
+      {
+        id: 't4_u2_02',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '液化石油ガス（LPガス：プロパン・ブタンの特性）',
+        question: '液化石油ガス（LPガス）の性質に関する記述として、誤っているものはどれか。',
+        options: [
+          'ブタンはプロパンよりも沸点が低いため、寒冷地や冬場でも気化しやすく蒸気圧が高い。',
+          '気体の比重は空気より重く（プロパン約1.5倍、ブタン約2.0倍）、漏えいすると床面や溝などの低い場所に滞留しやすい。',
+          '液体が気化すると体積は約250倍に膨張するため、液化状態では効率よく貯蔵・運搬できる。',
+          'LPガスそのものは無色・無臭であるため、漏えいを早期に察知できるよう付臭剤が添加されている。'
+        ],
+        answerIndex: 0,
+        statement: 'プロパンの沸点は約 －42 ℃ であり、ブタンの沸点（約 －0.5 ℃）より低いため、同じ温度ではプロパンの方が蒸気圧が高く気化しやすい。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>・<strong>プロパン（C<sub>3</sub>H<sub>8</sub>）</strong>：沸点 約 －42.1 ℃、気体比重 約 1.5（対空気）<br>・<strong>ノルマルブタン（C<sub>4</sub>H<sub>10</sub>）</strong>：沸点 約 －0.5 ℃、気体比重 約 2.0（対空気）<br>沸点が低いプロパンの方が蒸発しやすく、寒冷地でも高い蒸気圧を保ちます。また、液体から気体になると体積は約250倍になります。'
+      },
+      {
+        id: 't4_u2_03',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '水素（H2）の性質と危険性',
+        question: '水素（H<sub>2</sub>）の性質および危険性に関する記述として、誤っているものはどれか。',
+        options: [
+          '最小着火エネルギーが他の可燃性ガスに比べて非常に大きいため、静電気程度の火花では着火しない。',
+          'すべての気体の中で最も軽く（空気の約14分の1）、拡散速度が大きいため、漏えいすると天井付近に急速に上昇・滞留する。',
+          '空気中での燃焼範囲は 4.0 ～ 75.0 vol% と極めて広く、無色・無臭で、燃焼炎も淡青色で昼間は非常に見えにくい。',
+          '高圧下では鋼材内部に侵入して靭性を低下させる「水素脆性」を引き起こすおそれがある。'
+        ],
+        answerIndex: 0,
+        statement: '水素は最小着火エネルギーが極めて小さく（約 0.019 mJ）、わずかな静電気の火花でも容易に着火・爆発する危険がある。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>水素（H<sub>2</sub>、分子量 2）の4大特徴：<br>① <strong>最も軽い気体</strong>（対空気比重 約 0.07 ≒ 1/14.4）で拡散速度が非常に大きい。<br>② <strong>燃焼範囲が極めて広い</strong>（4.0 ～ 75.0 vol%）。<br>③ <strong>最小着火エネルギーが極小</strong>で、静電気火花でも着火する。<br>④ <strong>無色・無臭で炎がほぼ見えない</strong>ため、炎に気づかず近づく危険がある。'
+      },
+      {
+        id: 't4_u2_04',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: 'アセチレン（C2H2）の性質と容器充てん方法',
+        question: 'アセチレン（C<sub>2</sub>H<sub>2</sub>）の性質および容器への充てん方法に関する記述として、正しいものはどれか。',
+        options: [
+          '不安定な吸熱化合物であり、高圧にすると単独で分解爆発を起こすため、容器内の多孔質物に浸み込ませたアセトンまたはDMFに溶解させて充てんする。',
+          '空気中での燃焼範囲は 5.0 ～ 15.0 vol% であり、プロパンよりも燃焼範囲が狭い。',
+          '容器は横倒しにして使用しても、内部の溶剤（アセトン等）が噴出する危険はない。',
+          '圧縮ガスであるため、20 MPa 以上の高圧でそのまま継目なし容器に圧縮充てんされる。'
+        ],
+        answerIndex: 0,
+        statement: 'アセチレンは高圧圧縮すると分解爆発を起こすため、容器に詰めた多孔質物と溶剤（アセトンやDMF）に溶解させて貯蔵し、使用時は必ず容器を立てて用いる。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>・アセチレン（C<sub>2</sub>H<sub>2</sub>）は空気中の燃焼範囲が <strong>2.5 ～ 81 vol%（条件により100%）</strong> と非常に広く、圧力がかかると酸素なしでも<strong>分解爆発</strong>を起こします。<br>・そのため、容器内に<strong>多孔質物</strong>を詰め、<strong>アセトン</strong>または<strong>ジメチルホルムアミド（DMF）</strong>を浸み込ませて溶解充てんします。横倒し使用は溶剤噴出につながるため厳禁です。'
+      },
+      {
+        id: 't4_u2_05',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: 'アンモニア（NH3）の性質',
+        question: 'アンモニア（NH<sub>3</sub>）の性質に関する記述として、誤っているものはどれか。',
+        options: [
+          '空気より約2倍重いため、漏えいすると床面やピットなどの低い場所に滞留しやすい。',
+          '無色で強い刺激臭を持つ気体であり、高圧ガス保安法上は「毒性ガス」および「可燃性ガス」の両方に該当する。',
+          '水に極めてよく溶け、その水溶液は弱アルカリ性を示す。',
+          '水分が存在すると銅および銅合金を激しく腐食するため、設備材料には鋼材などが使用される。'
+        ],
+        answerIndex: 0,
+        statement: 'アンモニア（分子量 17）は空気（平均分子量 約29）よりも軽く、漏えいすると上方へ上昇する。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>アンモニア（NH<sub>3</sub>、分子量 17）のポイント：<br>・<strong>空気より軽い</strong>（比重 約 0.59）。<br>・<strong>毒性ガスかつ可燃性ガス</strong>（燃焼範囲 15 ～ 28 vol%）。<br>・<strong>水に極めて溶けやすい</strong>（漏えい時は大量の水噴霧で吸収・除害できる）。<br>・<strong>銅・銅合金を腐食</strong>する。'
+      },
+      {
+        id: 't4_u2_06',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '塩素（Cl2）の性質',
+        question: '塩素（Cl<sub>2</sub>）の性質に関する記述として、正しいものはどれか。',
+        options: [
+          '黄緑色の強い刺激臭を持つ毒性ガスであり、空気より約2.5倍重く、不燃性だが支燃性を有する。',
+          'それ自体が空気中で激しく燃える可燃性ガスである。',
+          '水分が混入しても鉄を全く腐食しないため、湿潤塩素の配管にも炭素鋼がそのまま使える。',
+          '空気より軽いため、漏えいすると天井付近にたまりやすい。'
+        ],
+        answerIndex: 0,
+        statement: '塩素（Cl<sub>2</sub>）は空気より約2.5倍重い黄緑色の毒性ガスで、自身は燃えない（不燃性）が、他の物質の燃焼を助ける支燃性を持つ。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>塩素（Cl<sub>2</sub>、分子量 71）のポイント：<br>・黄緑色で特有の刺激臭がある<strong>毒性ガス</strong>。<br>・<strong>空気より約2.5倍重い</strong>（71 ÷ 29 ≒ 2.45）。<br>・自身は燃えない（不燃性）が、<strong>支燃性</strong>があり、水素や金属粉末と激しく反応する。<br>・乾燥状態では鉄を腐食しないが、<strong>水分があると塩酸・次亜塩素酸を生じて鉄を激しく腐食</strong>する。'
+      },
+      {
+        id: 't4_u2_07',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '一酸化炭素（CO）の性質と危険性',
+        question: '一酸化炭素（CO）の性質および危険性に関する記述として、誤っているものはどれか。',
+        options: [
+          '特有の強い刺激臭があるため、空気中に微量漏れただけでも臭いですぐに気づくことができる。',
+          '無色・無臭の気体であり、空気とほぼ同じ重さ（比重 約0.97）である。',
+          '血液中のヘモグロビンと酸素の約200～250倍も強く結合し、酸素運搬機能を阻害して中毒を起こす。',
+          '毒性ガスであると同時に、空気中での燃焼範囲 12.5 ～ 74 vol% を有する可燃性ガスでもある。'
+        ],
+        answerIndex: 0,
+        statement: '一酸化炭素（CO）は無色・無臭の気体であるため、臭覚で漏えいを察知することはできない。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>一酸化炭素（CO、分子量 28）のポイント：<br>・<strong>無色・無臭</strong>で気づきにくく、比重は約 0.97 と<strong>空気とほぼ同じ重さ</strong>。<br>・ヘモグロビンとの結合力が酸素の <strong>約200～250倍</strong> と極めて高く、少量でも重篤なCO中毒を引き起こす。<br>・<strong>毒性ガスかつ可燃性ガス</strong>（燃焼範囲 12.5 ～ 74 vol%）。'
+      },
+      {
+        id: 't4_u2_08',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '硫化水素（H2S）の性質と嗅覚麻痺の危険',
+        question: '硫化水素（H<sub>2</sub>S）の性質に関する記述として、誤っているものはどれか。',
+        options: [
+          '高濃度になるほど腐卵臭がさらに強く感じられるため、常に臭いによって危険濃度を判断できる。',
+          '低濃度では特有の腐卵臭を持つ無色の気体で、空気よりやや重い（比重 約1.19）。',
+          '猛毒性ガスであると同時に、空気中で燃焼する可燃性ガス（燃焼範囲 4.0 ～ 44 vol%）でもある。',
+          '燃焼すると有毒な亜硫酸ガス（二酸化硫黄 SO<sub>2</sub>）を生成する。'
+        ],
+        answerIndex: 0,
+        statement: '硫化水素は低濃度では腐卵臭がするが、高濃度になると嗅覚神経が麻痺して臭いを感じなくなるため極めて危険である。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>硫化水素（H<sub>2</sub>S、分子量 34）の最重要ポイント：<br>・低濃度では腐卵臭がするが、<strong>高濃度（約100 ppm超）になると瞬時に嗅覚が麻痺し、臭いが消えたと錯覚して倒れる</strong>危険がある。<br>・空気よりやや重く（比重 約 1.19）、<strong>猛毒性かつ可燃性</strong>であり、燃えると二酸化硫黄（SO<sub>2</sub>）を生じる。'
+      },
+      {
+        id: 't4_u2_09',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: 'シアン化水素（HCN）の性質と安定剤',
+        question: 'シアン化水素（HCN、青酸ガス）の性質に関する記述として、誤っているものはどれか。',
+        options: [
+          '極めて安定した化合物であり、純度が高いほど長期間安全に貯蔵できるため安定剤の添加は不要である。',
+          '特有のアーモンド臭を持つ無色の気体（沸点 約26 ℃）で、呼吸酵素を阻害する極めて猛毒のガスである。',
+          '毒性ガスであると同時に可燃性ガス（燃焼範囲 5.6 ～ 40 vol%）でもある。',
+          '高圧ガス保安法上、常用の温度または35 ℃でゲージ圧力が 0 Pa を超えるものが高圧ガスとなる「特別3種液化ガス」の1つである。'
+        ],
+        answerIndex: 0,
+        statement: 'シアン化水素は長期保存中やアルカリ・水分の存在下で発熱を伴う重合爆発を起こす危険があるため、リン酸や亜硫酸ガスなどの安定剤が添加される。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>シアン化水素（HCN）のポイント：<br>・アーモンド臭の<strong>猛毒性・可燃性ガス</strong>。<br>・不安定で<strong>重合爆発</strong>を起こす危険があるため、微量の酸（リン酸・硫酸・亜硫酸ガス等）を<strong>安定剤</strong>として添加し、長期貯蔵を避けます。<br>・シアン化水素、ブロムメチル、酸化エチレンは「常用または35 ℃で 0 MPa 超」で高圧ガスとなる特別3種です。'
+      },
+      {
+        id: 't4_u2_10',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '酸化エチレン（C2H4O）の性質',
+        question: '医療機器の滅菌などに用いられる酸化エチレン（エチレンオキシド、C<sub>2</sub>H<sub>4</sub>O）の性質に関する記述として、正しいものはどれか。',
+        options: [
+          '毒性および可燃性を有し、空気が存在しなくても自己分解爆発や重合を起こす危険があるため、通常は二酸化炭素や窒素で希釈して使用される。',
+          '不燃性の無害なガスであり、単独で高圧充てんしても分解や重合の危険はない。',
+          '空気よりはるかに軽いため、漏えいすると天井付近に急速に上昇する。',
+          '燃焼範囲は 5.0 ～ 10.0 vol% と非常に狭く、着火の危険性は低い。'
+        ],
+        answerIndex: 0,
+        statement: '酸化エチレンは燃焼範囲が 3.0 ～ 100 vol% と極めて広く、単独で分解爆発を起こすため、二酸化炭素等と混合して安全性を高めて流通する。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>酸化エチレン（C<sub>2</sub>H<sub>4</sub>O、分子量 44）のポイント：<br>・エーテル臭のある無色の気体で、<strong>空気より約1.5倍重い</strong>。<br>・<strong>毒性・可燃性・分解爆発性・重合性</strong>のすべてを持ち、燃焼範囲は <strong>3.0 ～ 100 vol%</strong>（空気なしでも分解して燃える）。<br>・酸・アルカリ・金属塩化物などが混入すると激しく重合発熱します。'
+      },
+      {
+        id: 't4_u2_11',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '特殊高圧ガス7品目の危険性と保安対策',
+        question: '半導体製造などに用いられる「特殊高圧ガス」7品目に関する記述として、誤っているものはどれか。',
+        options: [
+          '特殊高圧ガスはすべて無害な不活性ガスであり、漏えいしても自然発火や中毒の危険はない。',
+          'モノシラン、ホスフィン、アルシン、ジボラン、セレン化水素、モノゲルマン、ジシランの7種類が特殊高圧ガスに指定されている。',
+          'モノシランやジボランは空気に触れると直ちに自然発火する性質を持ち、水と反応して水素を発生するものもある。',
+          'アルシン、ホスフィン、セレン化水素などは極めて低い許容濃度（ppm以下）の猛毒性を有するため、漏えい時の除害設備や検知警報設備が不可欠である。'
+        ],
+        answerIndex: 0,
+        statement: '特殊高圧ガス7品目（モノシラン、ホスフィン、アルシン、ジボラン、セレン化水素、モノゲルマン、ジシラン）は、自然発火性や極めて強い猛毒性を有する。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>特殊高圧ガス7品目の覚え方と特徴：<br>・<strong>7品目</strong>：モノシラン、ジシラン、ジボラン、ホスフィン、アルシン、モノゲルマン、セレン化水素。<br>・空気接触で<strong>自然発火</strong>する性質（モノシラン、ジシラン、ジボラン等）や、吸うと致死に至る<strong>猛毒性</strong>（アルシン、ホスフィン、セレン化水素等）を併せ持ち、厳格な除害設備・換気・検知警報が義務付けられています。'
+      },
+      {
+        id: 't4_u2_12',
+        unit: 'unit2',
+        unitName: '② 高圧ガスの性質と危険性',
+        topic: '酸素および不活性ガス（窒素・アルゴン・炭酸ガス）の危険性',
+        question: '酸素および不活性ガス（窒素・アルゴン・二酸化炭素）の性質と危険性に関する記述として、誤っているものはどれか。',
+        options: [
+          '窒素、アルゴンおよび二酸化炭素は不燃性かつ無毒であるため、密閉された室内で大量に漏えいしても人体への危険はない。',
+          '酸素は支燃性ガスであり、高圧の酸素バルブに油脂類が付着していると、急開時の断熱圧縮熱などで激しく発火・爆発するおそれがある。',
+          '空気中の酸素濃度が 18% 未満になると酸素欠乏症（窒息）の危険が生じ、さらに低下すると意識喪失や死に至る。',
+          '液化二酸化炭素（炭酸ガス）を大気圧に急激に噴出させると、気化熱により冷却されてドライアイス（固体）となり配管や弁を閉塞させることがある。'
+        ],
+        answerIndex: 0,
+        statement: '不活性ガス（窒素・アルゴン・二酸化炭素）であっても、室内で漏えいすると空気中の酸素濃度が低下し、酸素欠乏症（窒息）による死亡事故を引き起こす危険がある。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>・<strong>酸素（O<sub>2</sub>）</strong>：支燃性ガス。油気厳禁（高圧酸素×油脂類＝断熱圧縮や酸化反応で発火）。<br>・<strong>不活性ガス（N<sub>2</sub>, Ar, CO<sub>2</sub>）</strong>：燃えなくても<strong>酸素欠乏症（酸素濃度 18% 未満で危険）</strong>を引き起こす。特に Ar や CO<sub>2</sub> は空気より重く低所に滞留しやすい。<br>・<strong>二酸化炭素</strong>：三重点の圧力が約 0.52 MPa と高いため、大気圧下では液体にならずドライアイス（固体）になり、弁の閉塞（ドライアイス詰まり）を起こすことがある。'
+      },
+
+      // ------------------------------------------------------------------------
+      // 単元③：材料の性質と腐食・劣化（12問）
+      // ------------------------------------------------------------------------
+      {
+        id: 't4_u3_01',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '炭素鋼の特性とガス適合性',
+        question: '高圧ガス容器や配管に広く用いられる「炭素鋼」の特性と適合性に関する記述として、誤っているものはどれか。',
+        options: [
+          '炭素鋼は極低温（－100 ℃ 以下）でも靭性（粘り強さ）が全く低下しないため、液体窒素やLNGの貯槽材料に最適である。',
+          '強度・加工性・溶接性および経済性に優れており、常温付近の多くの高圧ガス容器・配管に使用される。',
+          '常温の乾燥した塩素ガスに対しては耐食性を示し使用できるが、水分が混入した湿潤塩素には激しく腐食される。',
+          'アンモニアやアセチレンの配管・容器材料として使用することができる。'
+        ],
+        answerIndex: 0,
+        statement: '炭素鋼は安価で強度・加工性に優れるが、低温になると衝撃値が急激に低下して脆くなる「低温脆性」を示すため、極低温機器には使用できない。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>炭素鋼のまとめ：<br>・<strong>長所</strong>：安価で強度・溶接性・加工性に優れ、LPガス・アンモニア・アセチレン・乾燥塩素などに広く使用。<br>・<strong>弱点</strong>：①<strong>低温脆性</strong>を起こすため極低温には使えない。②<strong>湿潤塩素</strong>には激しく腐食される。'
+      },
+      {
+        id: 't4_u3_02',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: 'オーステナイト系ステンレス鋼（SUS304・SUS316）の特性',
+        question: 'オーステナイト系ステンレス鋼（SUS304、SUS316など）の特性に関する記述として、誤っているものはどれか。',
+        options: [
+          '体心立方格子（BCC）構造を持つため低温脆性を起こし、－50 ℃ 以下の低温設備には使用できない。',
+          '18%クロム（Cr）－8%ニッケル（Ni）などを基本組成とし、表面に緻密な不動態皮膜を形成するため優れた耐食性を持つ。',
+          '面心立方格子（FCC）構造を持ち、液体窒素（－196 ℃）や液体酸素（－183 ℃）などの極低温機器に使用できる。',
+          '塩化物イオン（Cl<sup>－</sup>）を含む環境下で引張応力が加わると、応力腐食割れ（SCC）を起こすことがある。'
+        ],
+        answerIndex: 0,
+        statement: 'オーステナイト系ステンレス鋼（SUS304等）は面心立方格子（FCC）構造を持ち、低温脆性を起こさないため極低温容器や配管に使用される。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>オーステナイト系ステンレス鋼（SUS304・SUS316等）のポイント：<br>・<strong>面心立方格子（FCC）</strong>のため、極低温でも粘り強さを保ち<strong>低温脆性がない</strong>。<br>・クロムの<strong>不動態皮膜</strong>により高い耐食性を発揮。<br>・弱点：<strong>塩化物イオン（Cl<sup>－</sup>）による応力腐食割れ（SCC）</strong>や孔食、溶接熱影響部での鋭敏化（粒界腐食）に注意。'
+      },
+      {
+        id: 't4_u3_03',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '銅および銅合金の特性と使用禁止ガス（アンモニア・アセチレン）',
+        question: '銅および銅合金（黄銅など）の特性とガス適合性に関する記述として、正しいものはどれか。',
+        options: [
+          '熱伝導性が良く低温脆性を起こさないが、アンモニアにより腐食・応力腐食割れを起こし、アセチレン（銅含有率62%超）とは爆発性の銅アセチリドを生成するため使用できない。',
+          'アンモニアに対して極めて高い耐食性を示すため、アンモニア冷凍機の配管やバルブに最適である。',
+          'アセチレン配管には、耐食性と加工性に優れた純銅管を使用することが推奨されている。',
+          '低温脆性を起こすため、空気分離装置などの極低温熱交換器には使用できない。'
+        ],
+        answerIndex: 0,
+        statement: '銅および銅合金は低温脆性を起こさない優れた伝熱材料であるが、アンモニアおよびアセチレン（銅含有率62%超）には使用してはならない。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>銅・銅合金の適合性（試験最頻出）：<br>・<strong>使用禁止① アセチレン</strong>：銅（および銅含有率62%超の銅合金）は反応して衝撃に極めて敏感な爆発性物質<strong>「銅アセチリド」</strong>を生成するため厳禁。<br>・<strong>使用禁止② アンモニア</strong>：水分存在下で錯イオンを作って腐食し、応力腐食割れ（シーズン割れ）も起こすため不可。<br>・<strong>使用可能</strong>：極低温熱交換器（低温脆性なし）、LPガス調整器・配管継手、乾燥塩素など。'
+      },
+      {
+        id: 't4_u3_04',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: 'アルミニウム合金の特性とガス適合性',
+        question: 'アルミニウムおよびアルミニウム合金の特性に関する記述として、誤っているものはどれか。',
+        options: [
+          '両性金属であるため、塩酸などの強酸だけでなく水酸化ナトリウムなどの強アルカリにも極めて高い耐食性を示す。',
+          '軽量で熱伝導性に優れ、面心立方格子構造のため低温脆性を起こさず、LNG貯槽や空気分離装置などの極低温機器に用いられる。',
+          '大気中や酸素中では表面に緻密な酸化皮膜を形成して内部を保護する。',
+          '乾燥したアンモニアや酸素に対して耐食性を有するが、水分を含むアンモニア溶液や塩化物には腐食されることがある。'
+        ],
+        answerIndex: 0,
+        statement: 'アルミニウムは両性金属であるため、強酸だけでなく強アルカリにも溶けて激しく腐食される。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>アルミニウム合金のポイント：<br>・<strong>長所</strong>：軽量（比重 約2.7）、熱伝導性が良い、<strong>低温脆性がない</strong>（LNGタンク・極低温熱交換器に活躍）。<br>・<strong>弱点</strong>：両性金属のため<strong>強酸・強アルカリ</strong>に弱い。また水銀と接触するとアマルガムを作って急速に腐食します。'
+      },
+      {
+        id: 't4_u3_05',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '塩素と材料・水分の関係',
+        question: '塩素ガスと金属材料および水分との関係に関する記述として、正しいものはどれか。',
+        options: [
+          '乾燥した塩素ガスは常温で炭素鋼や銅をほとんど腐食しないが、わずかな水分が混入すると塩酸や次亜塩素酸を生じて金属を激しく腐食させる。',
+          '水分を含んだ湿潤塩素は、炭素鋼に対して全く腐食性を持たない。',
+          '乾燥塩素であっても常温で炭素鋼を激しく腐食するため、塩素ボンベには炭素鋼を使用できない。',
+          '塩素配管に水分が混入しても、腐食速度には全く影響を与えない。'
+        ],
+        answerIndex: 0,
+        statement: '乾燥塩素には常温で炭素鋼や銅を使用できるが、水分が混入すると塩酸と次亜塩素酸を生成して金属を激しく腐食させる。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>塩素（Cl<sub>2</sub>）と水分の反応：<div class="formula-box">Cl<sub>2</sub> ＋ H<sub>2</sub>O → HCl（塩酸）＋ HClO（次亜塩素酸）</div>乾燥状態であれば鉄（炭素鋼）表面に塩化鉄の保護皮膜ができて腐食が止まりますが、わずかな水分でも存在すると強い酸が生じて保護皮膜を破壊し、猛烈な腐食が進行します。'
+      },
+      {
+        id: 't4_u3_06',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '低温脆性と結晶構造（BCC vs FCC）・遷移温度',
+        question: '金属材料の「低温脆性」に関する記述として、誤っているものはどれか。',
+        options: [
+          '面心立方格子（FCC）構造を持つオーステナイト系ステンレス鋼、銅、アルミニウムは、低温で急激に脆くなる低温脆性を示す。',
+          '炭素鋼やフェライト系ステンレス鋼などの体心立方格子（BCC）金属は、温度が下がると衝撃値（靭性）が急激に低下して脆性破壊を起こしやすくなる。',
+          '延性破壊から脆性破壊へと急変する境界付近の温度を「遷移温度」といい、遷移温度が低い材料ほど低温靭性に優れる。',
+          '結晶粒を微細化したり、ニッケル（Ni）を添加したりすることで、鋼の遷移温度を下げて低温靭性を向上させることができる。'
+        ],
+        answerIndex: 0,
+        statement: '体心立方格子（BCC）の炭素鋼などは低温脆性を起こし、面心立方格子（FCC）のオーステナイト系ステンレス鋼・銅・アルミニウムは低温脆性を起こさない。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>結晶構造による低温脆性の有無：<br>・<strong>低温脆性あり（体心立方格子：BCC）</strong>：炭素鋼、低合金鋼、フェライト系ステンレス鋼。<br>・<strong>低温脆性なし（面心立方格子：FCC）</strong>：オーステナイト系ステンレス鋼、銅・銅合金、アルミニウム・アルミ合金、ニッケル。'
+      },
+      {
+        id: 't4_u3_07',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '低温機器・液化ガス容器に使える材料の選択',
+        question: '液体窒素（沸点 －196 ℃）やLNG（沸点 約 －162 ℃）などの極低温機器・貯槽の構造材料として使用できるものの組合せとして、正しいものはどれか。',
+        options: [
+          'オーステナイト系ステンレス鋼、アルミニウム合金、9%ニッケル鋼',
+          '一般構造用炭素鋼、フェライト系ステンレス鋼、鋳鉄',
+          '普通炭素鋼、マルテンサイト系ステンレス鋼、黄銅',
+          '高炭素鋼、フェライト系ステンレス鋼、クロムモリブデン鋼'
+        ],
+        answerIndex: 0,
+        statement: '極低温機器の材料には、低温脆性を起こさないオーステナイト系ステンレス鋼、アルミニウム合金、銅合金、および低温靭性を高めた9%ニッケル鋼などが用いられる。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>極低温（－100 ℃ 以下）で使用できる代表材料4つ：<br>① <strong>オーステナイト系ステンレス鋼</strong>（SUS304, SUS316等）<br>② <strong>アルミニウム合金</strong>（A5083等）<br>③ <strong>銅および銅合金</strong>（ただしアセチレン・アンモニア以外）<br>④ <strong>9%ニッケル鋼</strong>（Niを9%添加して遷移温度を極低温まで下げた特殊鋼）'
+      },
+      {
+        id: 't4_u3_08',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '水素脆性のメカニズムと特徴',
+        question: '鋼材の「水素脆性」に関する記述として、正しいものはどれか。',
+        options: [
+          '常温付近でも原子状水素が鋼材内部に侵入・拡散することで、延性や靭性が低下し、引張応力下で遅れ破壊などを起こす現象である。',
+          '300 ℃ 以上の高温環境でのみ発生し、常温の高圧水素容器では一切発生しない。',
+          '軟鋼（低強度鋼）よりも高強度鋼（引張強さの高い鋼）の方が水素脆性を起こしにくい。',
+          '水素が鋼中の炭素と反応してメタンガスを生成し、脱炭を起こす不可逆的な化学反応である。'
+        ],
+        answerIndex: 0,
+        statement: '水素脆性は常温付近でも鋼中に侵入した原子状水素によって延性・靭性が低下する現象であり、一般に引張強さの高い高強度鋼ほど感受性が高い。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>水素脆性の特徴：<br>・<strong>発生温度域</strong>：<strong>常温付近</strong>（－100 ℃ ～ ＋100 ℃ 程度）で最も顕著。<br>・<strong>メカニズム</strong>：鋼材表面で解離した原子状水素（H）が鋼内部に侵入し、結晶粒界や欠陥部に集積して延性を奪い、遅れ破壊などを起こす。<br>・<strong>感受性</strong>：引張強さが高い<strong>高強度鋼ほど起こしやすい</strong>。'
+      },
+      {
+        id: 't4_u3_09',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '水素侵食（高温水素アタック）のメカニズム',
+        question: '高温・高圧の水素環境下で鋼材に生じる「水素侵食」に関する記述として、正しいものはどれか。',
+        options: [
+          '鋼材中に侵入した水素が鋼中の炭素（セメンタイト Fe<sub>3</sub>C）と反応してメタンガス（CH<sub>4</sub>）を生成し、脱炭や粒界割れ・膨れを起こす現象である。',
+          '水素を抜き取って加熱処理を行えば、元の強度と靭性に完全に回復する可逆的な現象である。',
+          '0 ℃ 以下の低温環境でのみ発生する現象である。',
+          '鋼中のクロムやモリブデンが水素と反応してアンモニアガスを生成する現象である。'
+        ],
+        answerIndex: 0,
+        statement: '水素侵食は、高温・高圧下で水素が鋼中の炭素（セメンタイト）と反応してメタンガスを生成し、脱炭や粒界割れを引き起こす不可逆的な劣化現象である。',
+        isTrue: true,
+        explanation: '<strong>【計算・反応式と重要ポイント】</strong><br>高温・高圧（約 200 ℃ 以上）で鋼中のセメンタイト（Fe<sub>3</sub>C）と水素が反応します。<div class="formula-box">Fe<sub>3</sub>C ＋ 2H<sub>2</sub> → 3Fe ＋ CH<sub>4</sub>（メタン）</div>生成したメタン分子は大きいため鋼の外へ抜け出せず、結晶粒界に高いガス圧がかかって微小亀裂（粒界割れ）や膨れ（ブリスター）が生じ、鋼の炭素も失われます（脱炭）。一度起きると元に戻りません。'
+      },
+      {
+        id: 't4_u3_10',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '水素脆性と水素侵食の比較および対策',
+        question: '「水素脆性」と「水素侵食」の比較および防止対策に関する記述として、誤っているものはどれか。',
+        options: [
+          '水素侵食の防止には、鋼中の炭素を不安定にするため純鉄や高炭素炭素鋼を使用するのが最も有効である。',
+          '水素脆性は主に常温付近で問題となるのに対し、水素侵食は約 200 ℃ 以上の高温・高圧水素環境で発生する。',
+          '水素侵食の対策としては、クロム（Cr）やモリブデン（Mo）を添加したクロム・モリブデン鋼（Cr-Mo鋼）を使用し、炭素を安定な炭化物として固定することが有効である。',
+          '水素脆性の対策としては、過度に引張強さの高い鋼材を避けることや、オーステナイト系ステンレス鋼・アルミニウム合金の採用などが挙げられる。'
+        ],
+        answerIndex: 0,
+        statement: '水素侵食の防止には、クロムやモリブデンを添加した Cr-Mo鋼（低合金鋼）やオーステナイト系ステンレス鋼を使用し、炭素を安定化させることが有効である。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>水素侵食と水素脆性の対比：<br>・<strong>発生温度</strong>：水素脆性＝<strong>常温付近</strong> ／ 水素侵食＝<strong>高温（約200℃以上）・高圧</strong>。<br>・<strong>水素侵食の対策</strong>：炭素（Fe<sub>3</sub>C）を水素と反応させないよう、クロム（Cr）・モリブデン（Mo）を添加した<strong>Cr-Mo鋼</strong>（ネルソン線図に基づく選定）やステンレス鋼を用います。炭素鋼は不可。'
+      },
+      {
+        id: 't4_u3_11',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '応力腐食割れ（SCC）の発生条件と代表例',
+        question: '応力腐食割れ（SCC）に関する記述として、誤っているものはどれか。',
+        options: [
+          '材料に圧縮応力のみが作用している場合に発生し、引張応力が作用している場合には発生しない。',
+          '「感受性のある材料」「特定の腐食環境」「引張応力（溶接残留応力や加工応力を含む）」の3要因が同時に重なることで発生する。',
+          'オーステナイト系ステンレス鋼は、塩化物イオン（Cl<sup>－</sup>）を含む環境下で応力腐食割れを起こしやすい。',
+          '銅合金（黄銅）はアンモニア環境下で、炭素鋼はアンモニア・硝酸塩・高濃度アルカリ環境下で応力腐食割れを起こすことがある。'
+        ],
+        answerIndex: 0,
+        statement: '応力腐食割れ（SCC）は「材料」「特定の腐食環境」「引張応力（残留応力を含む）」の3条件が揃ったときに発生し、溶接後の応力除去焼なまし等が有効な対策となる。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>応力腐食割れ（SCC）の3要素と代表組み合わせ：<br>・<strong>3要素</strong>：①材料 × ②特定の腐食環境 × ③<strong>引張応力</strong>（圧縮応力では発生しない）。<br>・<strong>代表例</strong>：オーステナイト系ステンレス鋼×<strong>塩化物イオン</strong>、銅合金（黄銅）×<strong>アンモニア</strong>、炭素鋼×<strong>硝酸塩・アルカリ・液体アンモニア</strong>。'
+      },
+      {
+        id: 't4_u3_12',
+        unit: 'unit3',
+        unitName: '③ 材料の性質と腐食・劣化',
+        topic: '局部腐食（孔食・隙間腐食・粒界腐食）・電気防食・クリープ現象',
+        question: '金属材料の腐食・劣化および防食対策に関する記述として、誤っているものはどれか。',
+        options: [
+          'オーステナイト系ステンレス鋼の溶接熱影響部で生じる「鋭敏化（粒界腐食）」を防ぐには、炭素含有量を増やした高炭素鋼を使用するのが有効である。',
+          '孔食（ピッティング）や隙間腐食は、ステンレス鋼などの不動態皮膜が塩化物イオン等によって局部的に破壊され、短期間で貫通に至る危険な局部腐食である。',
+          '地中埋設配管などの電気防食法のうち「流電陽極法（犠牲陽極法）」では、鉄鋼よりも卑な金属（マグネシウムや亜鉛合金など）を接続して防食する。',
+          'クリープとは、材料に一定の荷重が長時間作用し続けることで時間の経過とともに変形（ひずみ）が増大する現象であり、特に高温下で顕著になる。'
+        ],
+        answerIndex: 0,
+        statement: 'ステンレス鋼の鋭敏化（粒界腐食）を防止するには、低炭素鋼（SUS304L等）の使用、Ti・Nbの添加（安定化鋼）、または固溶化熱処理が有効である。',
+        isTrue: true,
+        explanation: '<strong>【重要ポイント整理】</strong><br>・<strong>鋭敏化（粒界腐食）</strong>：ステンレス鋼を 500～800 ℃ に加熱すると粒界にクロム炭化物が析出し、周囲のCrが不足して耐食性が落ちる現象。対策は<strong>炭素を減らす（L材：SUS304L等）</strong>か、Ti・Nb添加、固溶化熱処理。<br>・<strong>流電陽極法</strong>：鉄よりイオン化傾向が大きい（卑な）Mg・Zn・Al合金を犠牲陽極にする。<br>・<strong>クリープ</strong>：高温下で一定応力により時間とともに変形が進行し破断に至る現象。'
+      }
+    ];
+
+    /* ==========================================================================
+       3. 学習進捗状態管理＆永続化ロジック（独立キー：koho_gas_tool4_hoan_progress_v1）
+       ========================================================================== */
+    function getTodayDateString() {
+      const now = new Date();
+      return now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+    }
+
+    function createInitialState() {
+      const records = {};
+      QUESTIONS.forEach(q => {
+        records[q.id] = {
+          attempts: 0,
+          correct: 0,
+          streak: 0,       // 2回連続正解で mastered = true
+          mastered: false,
+          needsReview: false
+        };
+      });
+      return {
+        records: records,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        studyDates: [],  // 連続学習日数計算用（'YYYY-MM-DD'の配列）
+        logs: []         // { date, modeName, unitLabel, total, correct, rate }
+      };
+    }
+
+    let appState = loadProgress();
+
+    function loadProgress() {
+      const raw = SafeStorage.getItem(STORAGE_KEY);
+      const base = createInitialState();
+      if (!raw) return base;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          base.totalAnswered = Number(parsed.totalAnswered) || 0;
+          base.totalCorrect = Number(parsed.totalCorrect) || 0;
+          base.studyDates = Array.isArray(parsed.studyDates) ? parsed.studyDates : [];
+          base.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+          if (parsed.records && typeof parsed.records === 'object') {
+            QUESTIONS.forEach(q => {
+              if (parsed.records[q.id]) {
+                base.records[q.id] = {
+                  attempts: Number(parsed.records[q.id].attempts) || 0,
+                  correct: Number(parsed.records[q.id].correct) || 0,
+                  streak: Number(parsed.records[q.id].streak) || 0,
+                  mastered: Boolean(parsed.records[q.id].mastered),
+                  needsReview: Boolean(parsed.records[q.id].needsReview)
+                };
+              }
+            });
+          }
+        }
+      } catch (e) {
+        // 破損時は初期状態で続行
+      }
+      return base;
+    }
+
+    function saveProgress() {
+      const today = getTodayDateString();
+      if (!appState.studyDates.includes(today)) {
+        appState.studyDates.push(today);
+        appState.studyDates.sort();
+      }
+      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function calculateStreakDays() {
+      if (!appState.studyDates || appState.studyDates.length === 0) return 0;
+      const uniqueDates = Array.from(new Set(appState.studyDates)).sort();
+      const todayStr = getTodayDateString();
+
+      const yesterdayDate = new Date();
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterdayStr = yesterdayDate.getFullYear() + '-' +
+        String(yesterdayDate.getMonth() + 1).padStart(2, '0') + '-' +
+        String(yesterdayDate.getDate()).padStart(2, '0');
+
+      const latest = uniqueDates[uniqueDates.length - 1];
+      if (latest !== todayStr && latest !== yesterdayStr) {
+        return 0;
+      }
+
+      let streak = 1;
+      for (let i = uniqueDates.length - 1; i > 0; i--) {
+        const curr = new Date(uniqueDates[i] + 'T00:00:00');
+        const prev = new Date(uniqueDates[i - 1] + 'T00:00:00');
+        const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          streak += 1;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    /* ==========================================================================
+       4. UI切り替え＆URLコピー＆トースト
+       ========================================================================== */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyCurrentUrl() {
+      const url = window.location.href;
+      const successMsg = 'ツール④「高圧ガス販売主任者学習」のURLをコピーしました';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopyText(url, successMsg);
+        });
+      } else {
+        fallbackCopyText(url, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'クリップボードにコピーしました');
+      } catch (e) {
+        showToast('⚠️ コピーに失敗しました。手動でコピーしてください');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function switchTab(tabName) {
+      ['dashboard', 'study', 'list', 'manage'].forEach(name => {
+        document.getElementById('tab-' + name).classList.toggle('active', name === tabName);
+        document.getElementById('view-' + name).classList.toggle('active', name === tabName);
+      });
+      if (tabName === 'dashboard') {
+        renderDashboard();
+      } else if (tabName === 'study') {
+        updateFilterCount();
+      } else if (tabName === 'list') {
+        renderQuestionList();
+      }
+    }
+
+    /* ==========================================================================
+       5. 反復演習エンジン（四択 / スピード一問一答 / 暗記カード）
+       ========================================================================== */
+    let currentSession = {
+      active: false,
+      mode: 'choice',       // 'choice' | 'ox' | 'flashcard'
+      unitFilter: 'all',
+      statusFilter: 'all',
+      orderFilter: 'shuffle',
+      queue: [],
+      currentIndex: 0,
+      sessionCorrect: 0,
+      answeredCurrent: false,
+      shuffledOptions: [],
+      wrongIds: []
+    };
+
+    function getFilteredQuestions(unitVal, statusVal) {
+      return QUESTIONS.filter(q => {
+        const rec = appState.records[q.id];
+        if (unitVal !== 'all' && q.unit !== unitVal) return false;
+        if (statusVal === 'unmastered' && rec.mastered) return false;
+        if (statusVal === 'review' && !rec.needsReview) return false;
+        return true;
+      });
+    }
+
+    function updateFilterCount() {
+      const unitVal = document.getElementById('unitFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+      const list = getFilteredQuestions(unitVal, statusVal);
+      const infoEl = document.getElementById('filterInfoText');
+
+      if (list.length === 0) {
+        infoEl.innerHTML = '<span style="color: var(--success);">🎉 選択された条件に該当する問題はありません（0問）。条件を変更してください。</span>';
+      } else {
+        const masteredInSet = list.filter(q => appState.records[q.id].mastered).length;
+        infoEl.innerHTML = '該当問題数：<strong>' + list.length + '問</strong>（うち習得済み：' + masteredInSet + '問 ／ 2回連続正解または暗記完了で習得済み）';
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function startSession(mode, customQueue) {
+      const unitVal = document.getElementById('unitFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+      const orderVal = document.getElementById('orderFilter').value;
+
+      let targetList = customQueue ? customQueue : getFilteredQuestions(unitVal, statusVal);
+
+      if (targetList.length === 0) {
+        showToast('対象となる問題がありません。フィルター条件を変更してください。');
+        return;
+      }
+
+      const orderedQueue = (orderVal === 'shuffle') ? shuffleArray(targetList) : targetList.slice();
+
+      currentSession = {
+        active: true,
+        mode: mode,
+        unitFilter: unitVal,
+        statusFilter: statusVal,
+        orderFilter: orderVal,
+        queue: orderedQueue,
+        currentIndex: 0,
+        sessionCorrect: 0,
+        answeredCurrent: false,
+        shuffledOptions: [],
+        wrongIds: []
+      };
+
+      document.getElementById('setupCard').style.display = 'none';
+      document.getElementById('summaryCard').style.display = 'none';
+      document.getElementById('quizCard').style.display = 'block';
+
+      renderCurrentQuestion();
+    }
+
+    function abortSession() {
+      currentSession.active = false;
+      returnToSetup();
+    }
+
+    function returnToSetup() {
+      document.getElementById('quizCard').style.display = 'none';
+      document.getElementById('summaryCard').style.display = 'none';
+      document.getElementById('setupCard').style.display = 'block';
+      updateFilterCount();
+    }
+
+    function startWeakFromSummary() {
+      if (currentSession.wrongIds.length === 0) {
+        showToast('今回間違えた問題はありません！');
+        returnToSetup();
+        return;
+      }
+      const retryQuestions = QUESTIONS.filter(q => currentSession.wrongIds.includes(q.id));
+      startSession(currentSession.mode, retryQuestions);
+    }
+
+    function renderCurrentQuestion() {
+      const q = currentSession.queue[currentSession.currentIndex];
+      const rec = appState.records[q.id];
+      currentSession.answeredCurrent = false;
+
+      document.getElementById('quizCounter').textContent =
+        '第 ' + (currentSession.currentIndex + 1) + ' / ' + currentSession.queue.length + ' 問';
+      document.getElementById('questionUnitTag').textContent = q.unitName + ' ｜ ' + q.topic;
+
+      const pill = document.getElementById('questionStatusPill');
+      if (rec.mastered) {
+        pill.className = 'status-pill pill-mastered';
+        pill.textContent = '★ 習得済み';
+      } else if (rec.needsReview) {
+        pill.className = 'status-pill pill-review';
+        pill.textContent = '要復習';
+      } else if (rec.streak === 1) {
+        pill.className = 'status-pill pill-new';
+        pill.textContent = 'あと1回正解で習得';
+      } else {
+        pill.className = 'status-pill pill-new';
+        pill.textContent = '未習得';
+      }
+
+      document.getElementById('choiceArea').style.display = 'none';
+      document.getElementById('oxArea').style.display = 'none';
+      document.getElementById('flashcardArea').style.display = 'none';
+      document.getElementById('explanationBox').classList.remove('visible');
+      document.getElementById('btnNextQuestion').style.display = 'none';
+
+      if (currentSession.mode === 'choice') {
+        document.getElementById('questionText').innerHTML = q.question;
+        const choiceArea = document.getElementById('choiceArea');
+        choiceArea.style.display = 'flex';
+        choiceArea.innerHTML = '';
+
+        const indexedOptions = q.options.map((text, idx) => ({
+          text: text,
+          isCorrect: idx === q.answerIndex
+        }));
+        currentSession.shuffledOptions = shuffleArray(indexedOptions);
+
+        const labels = ['1', '2', '3', '4'];
+        currentSession.shuffledOptions.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = '<span class="option-prefix">' + labels[i] + '</span><span>' + opt.text + '</span>';
+          btn.onclick = () => submitChoiceAnswer(i);
+          choiceArea.appendChild(btn);
+        });
+
+      } else if (currentSession.mode === 'ox') {
+        document.getElementById('questionText').innerHTML = '【正誤判定】次の記述は正しいか、誤っているか。<br><br>' + q.statement;
+        const oxArea = document.getElementById('oxArea');
+        oxArea.style.display = 'grid';
+
+        const btnTrue = document.getElementById('btnOxTrue');
+        const btnFalse = document.getElementById('btnOxFalse');
+        btnTrue.disabled = false;
+        btnFalse.disabled = false;
+        btnTrue.className = 'ox-btn';
+        btnFalse.className = 'ox-btn';
+
+      } else if (currentSession.mode === 'flashcard') {
+        document.getElementById('questionText').innerHTML = '以下の問い・テーマの公式や重要ポイントを頭の中で思い浮かべてください。';
+        document.getElementById('flashcardArea').style.display = 'block';
+        document.getElementById('flashcardFront').innerHTML = q.question;
+        document.getElementById('flashcardAnswerText').innerHTML = '正解：' + q.options[q.answerIndex];
+        document.getElementById('flashcardExpText').innerHTML = q.explanation;
+        document.getElementById('flashcardBack').classList.remove('visible');
+        document.getElementById('flashcardButtons').style.display = 'none';
+      }
+    }
+
+    function recordAnswerResult(questionId, isCorrect, forceMastered) {
+      const rec = appState.records[questionId];
+      rec.attempts += 1;
+      appState.totalAnswered += 1;
+
+      if (isCorrect) {
+        rec.correct += 1;
+        appState.totalCorrect += 1;
+        currentSession.sessionCorrect += 1;
+        rec.streak += 1;
+        rec.needsReview = false;
+        if (forceMastered || rec.streak >= 2) {
+          rec.mastered = true;
+        }
+      } else {
+        rec.streak = 0;
+        rec.needsReview = true;
+        rec.mastered = false;
+        if (!currentSession.wrongIds.includes(questionId)) {
+          currentSession.wrongIds.push(questionId);
+        }
+      }
+      saveProgress();
+    }
+
+    function submitChoiceAnswer(selectedIdx) {
+      if (currentSession.answeredCurrent) return;
+      currentSession.answeredCurrent = true;
+
+      const q = currentSession.queue[currentSession.currentIndex];
+      const chosen = currentSession.shuffledOptions[selectedIdx];
+      const isCorrect = chosen.isCorrect;
+
+      const buttons = document.getElementById('choiceArea').querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (currentSession.shuffledOptions[idx].isCorrect) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      recordAnswerResult(q.id, isCorrect, false);
+      showExplanationPanel(isCorrect, q.explanation);
+    }
+
+    function submitOxAnswer(userSaysTrue) {
+      if (currentSession.answeredCurrent) return;
+      currentSession.answeredCurrent = true;
+
+      const q = currentSession.queue[currentSession.currentIndex];
+      const isCorrect = (userSaysTrue === q.isTrue);
+
+      const btnTrue = document.getElementById('btnOxTrue');
+      const btnFalse = document.getElementById('btnOxFalse');
+      btnTrue.disabled = true;
+      btnFalse.disabled = true;
+
+      if (q.isTrue) {
+        btnTrue.classList.add('correct');
+        if (!userSaysTrue) btnFalse.classList.add('wrong');
+      } else {
+        btnFalse.classList.add('correct');
+        if (userSaysTrue) btnTrue.classList.add('wrong');
+      }
+
+      recordAnswerResult(q.id, isCorrect, false);
+      const prefix = q.isTrue ? '【正解：○（正しい）】<br>' : '【正解：×（誤り）】<br>';
+      showExplanationPanel(isCorrect, prefix + q.explanation);
+    }
+
+    function revealFlashcard() {
+      document.getElementById('flashcardBack').classList.add('visible');
+      document.getElementById('flashcardButtons').style.display = 'grid';
+    }
+
+    function submitFlashcard(remembered) {
+      if (currentSession.answeredCurrent) return;
+      currentSession.answeredCurrent = true;
+
+      const q = currentSession.queue[currentSession.currentIndex];
+      recordAnswerResult(q.id, remembered, remembered);
+      nextQuestion();
+    }
+
+    function showExplanationPanel(isCorrect, explanationHtml) {
+      const box = document.getElementById('explanationBox');
+      const banner = document.getElementById('resultBanner');
+      const expText = document.getElementById('explanationText');
+
+      if (isCorrect) {
+        banner.className = 'result-banner ok';
+        banner.innerHTML = '⭕ 正解です！';
+      } else {
+        banner.className = 'result-banner ng';
+        banner.innerHTML = '❌ 不正解（要復習にマークしました）';
+      }
+
+      expText.innerHTML = explanationHtml;
+      box.classList.add('visible');
+
+      const btnNext = document.getElementById('btnNextQuestion');
+      btnNext.style.display = 'inline-flex';
+      btnNext.textContent = (currentSession.currentIndex + 1 < currentSession.queue.length)
+        ? '次の問題へ進む ➔'
+        : '演習結果を見る 🎉';
+    }
+
+    function nextQuestion() {
+      if (currentSession.currentIndex + 1 < currentSession.queue.length) {
+        currentSession.currentIndex += 1;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishSession();
+      }
+    }
+
+    function finishSession() {
+      currentSession.active = false;
+      const total = currentSession.queue.length;
+      const correct = currentSession.sessionCorrect;
+      const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const modeNames = {
+        choice: '四択演習',
+        ox: 'スピード一問一答(○×)',
+        flashcard: '暗記カード'
+      };
+      const filterNames = {
+        all: '全単元',
+        unit1: '① 基礎理論・計算問題',
+        unit2: '② 高圧ガスの性質と危険性',
+        unit3: '③ 材料の性質と腐食・劣化'
+      };
+      const now = new Date();
+      const dateStr = now.getFullYear() + '/' +
+        String(now.getMonth() + 1).padStart(2, '0') + '/' +
+        String(now.getDate()).padStart(2, '0') + ' ' +
+        String(now.getHours()).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+      appState.logs.unshift({
+        date: dateStr,
+        modeName: modeNames[currentSession.mode] || '演習',
+        unitLabel: filterNames[currentSession.unitFilter] || '演習',
+        total: total,
+        correct: correct,
+        rate: rate
+      });
+      if (appState.logs.length > 50) {
+        appState.logs = appState.logs.slice(0, 50);
+      }
+      saveProgress();
+
+      document.getElementById('quizCard').style.display = 'none';
+      document.getElementById('summaryCard').style.display = 'block';
+      document.getElementById('sumTotal').textContent = total + '問';
+      document.getElementById('sumCorrect').textContent = correct + '問';
+      document.getElementById('sumRate').textContent = rate + '%';
+    }
+
+    /* ==========================================================================
+       6. ダッシュボード描画
+       ========================================================================== */
+    function renderDashboard() {
+      const totalQ = QUESTIONS.length;
+      let masteredCount = 0;
+      let reviewCount = 0;
+
+      QUESTIONS.forEach(q => {
+        const rec = appState.records[q.id];
+        if (rec.mastered) masteredCount += 1;
+        if (rec.needsReview) reviewCount += 1;
+      });
+
+      const masteryPct = Math.round((masteredCount / totalQ) * 100);
+      document.getElementById('dashMasteryText').textContent =
+        masteredCount + ' / ' + totalQ + ' 問 (' + masteryPct + '%)';
+      document.getElementById('dashMasteryBar').style.width = masteryPct + '%';
+
+      document.getElementById('dashMasteredCount').textContent = masteredCount + ' / ' + totalQ;
+      const accPct = appState.totalAnswered > 0
+        ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100)
+        : 0;
+      document.getElementById('dashAccuracy').textContent = accPct + '%';
+      document.getElementById('dashCorrectCount').textContent = appState.totalCorrect + ' / ' + appState.totalAnswered + '回正解';
+      document.getElementById('dashReviewCount').textContent = reviewCount + '問';
+
+      const streakDays = calculateStreakDays();
+      document.getElementById('dashStreakDays').textContent = streakDays + '日';
+      document.getElementById('dashSessionCount').textContent = appState.logs.length + '回';
+      document.getElementById('dashLastStudy').textContent = appState.logs.length > 0
+        ? '最終: ' + appState.logs[0].date.split(' ')[0]
+        : '最終: 未実施';
+
+      const units = [
+        { key: 'unit1', label: '① 基礎理論・計算問題' },
+        { key: 'unit2', label: '② 高圧ガスの性質と危険性' },
+        { key: 'unit3', label: '③ 材料の性質と腐食・劣化' }
+      ];
+
+      const unitContainer = document.getElementById('unitProgressContainer');
+      unitContainer.innerHTML = '';
+
+      units.forEach(u => {
+        const uQs = QUESTIONS.filter(q => q.unit === u.key);
+        let uMastered = 0;
+        let uAttempts = 0;
+        let uCorrect = 0;
+        uQs.forEach(q => {
+          const r = appState.records[q.id];
+          if (r.mastered) uMastered += 1;
+          uAttempts += r.attempts;
+          uCorrect += r.correct;
+        });
+        const uPct = Math.round((uMastered / uQs.length) * 100);
+        const uAcc = uAttempts > 0 ? Math.round((uCorrect / uAttempts) * 100) : 0;
+
+        const div = document.createElement('div');
+        div.className = 'unit-item';
+        div.innerHTML =
+          '<div class="progress-header">' +
+            '<span>' + u.label + '</span>' +
+            '<span style="color: var(--accent);">' + uMastered + ' / ' + uQs.length + ' 問習得 (' + uPct + '%)</span>' +
+          '</div>' +
+          '<div class="progress-track">' +
+            '<div class="progress-fill" style="width: ' + uPct + '%;"></div>' +
+          '</div>' +
+          '<div class="unit-meta">' +
+            '<span>累計回答: ' + uAttempts + '回 ／ 正答率: ' + uAcc + '%</span>' +
+            '<button type="button" class="btn btn-outline" style="padding: 4px 10px; min-height: 32px; font-size: 12px;" onclick="quickStartUnit(\'' + u.key + '\')">この単元を演習 ➔</button>' +
+          '</div>';
+        unitContainer.appendChild(div);
+      });
+
+      const logsContainer = document.getElementById('recentLogsContainer');
+      if (appState.logs.length === 0) {
+        logsContainer.innerHTML = '<p style="font-size: 14px; color: var(--text-muted); margin: 0;">まだ学習履歴ログがありません。「反復演習」タブから問題を解くと自動記録されます。</p>';
+      } else {
+        logsContainer.innerHTML = '';
+        appState.logs.slice(0, 10).forEach(log => {
+          const row = document.createElement('div');
+          row.className = 'log-item';
+          row.innerHTML =
+            '<div><strong>' + log.unitLabel + '</strong>（' + log.modeName + '）<br><span style="color: var(--text-muted); font-size: 12px;">' + log.date + '</span></div>' +
+            '<div style="text-align: right;"><strong>' + log.correct + ' / ' + log.total + ' 問</strong><br><span style="color: var(--accent); font-weight: 700;">正答率 ' + log.rate + '%</span></div>';
+          logsContainer.appendChild(row);
+        });
+      }
+    }
+
+    function quickStartUnit(unitKey) {
+      document.getElementById('unitFilter').value = unitKey;
+      document.getElementById('statusFilter').value = 'all';
+      switchTab('study');
+      startSession('choice');
+    }
+
+    /* ==========================================================================
+       7. 問題一覧・検索描画
+       ========================================================================== */
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function renderQuestionList() {
+      const kw = document.getElementById('searchKeyword').value.trim().toLowerCase();
+      const filter = document.getElementById('listUnitFilter').value;
+      const container = document.getElementById('questionListContainer');
+      container.innerHTML = '';
+
+      const filtered = QUESTIONS.filter(q => {
+        const rec = appState.records[q.id];
+        if (filter === 'unit1' && q.unit !== 'unit1') return false;
+        if (filter === 'unit2' && q.unit !== 'unit2') return false;
+        if (filter === 'unit3' && q.unit !== 'unit3') return false;
+        if (filter === 'mastered' && !rec.mastered) return false;
+        if (filter === 'review' && !rec.needsReview) return false;
+        if (filter === 'unmastered' && rec.mastered) return false;
+
+        if (kw) {
+          const haystack = (
+            q.unitName + ' ' +
+            q.topic + ' ' +
+            stripHtml(q.question) + ' ' +
+            stripHtml(q.explanation)
+          ).toLowerCase();
+          if (!haystack.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('listCountLabel').textContent = '表示件数：' + filtered.length + '問';
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="font-size: 14px; color: var(--text-muted);">条件に一致する問題が見つかりませんでした。</p>';
+        return;
+      }
+
+      filtered.forEach(q => {
+        const globalIdx = QUESTIONS.findIndex(item => item.id === q.id) + 1;
+        const rec = appState.records[q.id];
+
+        let badgeHtml = '<span class="status-pill pill-new">未習得</span>';
+        if (rec.mastered) {
+          badgeHtml = '<span class="status-pill pill-mastered">★ 習得済み</span>';
+        } else if (rec.needsReview) {
+          badgeHtml = '<span class="status-pill pill-review">要復習</span>';
+        }
+
+        const item = document.createElement('div');
+        item.className = 'question-list-item';
+        const detailId = 'detail_' + q.id;
+
+        item.innerHTML =
+          '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">' +
+            '<span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Q' + globalIdx + '. ' + q.unitName + ' ｜ ' + q.topic + '</span>' +
+            badgeHtml +
+          '</div>' +
+          '<div style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">' + q.question + '</div>' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">' +
+            '<span style="font-size: 12px; color: var(--text-muted);">演習実績：' + rec.correct + ' / ' + rec.attempts + '回正解</span>' +
+            '<button type="button" class="btn btn-outline" style="padding: 4px 10px; min-height: 32px; font-size: 12px;" onclick="toggleListDetail(\'' + detailId + '\')">正解・解説を表示 ▼</button>' +
+          '</div>' +
+          '<div id="' + detailId + '" class="list-exp-detail">' +
+            '<div style="font-weight: 800; color: var(--success); margin-bottom: 6px;">【正解】' + q.options[q.answerIndex] + '</div>' +
+            '<div>' + q.explanation + '</div>' +
+          '</div>';
+        container.appendChild(item);
+      });
+    }
+
+    function toggleListDetail(detailId) {
+      const el = document.getElementById(detailId);
+      if (el) el.classList.toggle('open');
+    }
+
+    /* ==========================================================================
+       8. 進捗ログ保存・復元（JSONエクスポート／ダウンロード／インポート／リセット）
+       ========================================================================== */
+    function exportProgressJson() {
+      const area = document.getElementById('jsonArea');
+      const jsonStr = JSON.stringify(appState, null, 2);
+      area.value = jsonStr;
+      area.select();
+      fallbackCopyText(jsonStr, '📤 進捗JSONを出力しクリップボードにコピーしました');
+    }
+
+    function downloadProgressFile() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tool4_hoan_progress_' + getTodayDateString() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ 進捗JSONファイルをダウンロードしました');
+    }
+
+    function handleJsonFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('jsonArea').value = e.target.result;
+        showToast('📄 ファイルを読み込みました。「上書き復元」または「マージ復元」を押してください');
+      };
+      reader.readAsText(file);
+    }
+
+    function importProgressJson(mode) {
+      const area = document.getElementById('jsonArea');
+      const raw = area.value.trim();
+      if (!raw) {
+        showToast('⚠️ 復元するJSONデータを入力するかファイルを選択してください');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || !parsed.records) {
+          throw new Error('Invalid format');
+        }
+
+        if (mode === 'overwrite') {
+          SafeStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          appState = loadProgress();
+          showToast('✅ 学習進捗データを上書き復元しました');
+        } else if (mode === 'merge') {
+          appState.totalAnswered += (Number(parsed.totalAnswered) || 0);
+          appState.totalCorrect += (Number(parsed.totalCorrect) || 0);
+          if (Array.isArray(parsed.studyDates)) {
+            parsed.studyDates.forEach(d => {
+              if (!appState.studyDates.includes(d)) appState.studyDates.push(d);
+            });
+            appState.studyDates.sort();
+          }
+          if (Array.isArray(parsed.logs)) {
+            appState.logs = parsed.logs.concat(appState.logs).slice(0, 50);
+          }
+          QUESTIONS.forEach(q => {
+            const inc = parsed.records[q.id];
+            if (inc) {
+              const cur = appState.records[q.id];
+              cur.attempts += (Number(inc.attempts) || 0);
+              cur.correct += (Number(inc.correct) || 0);
+              cur.streak = Math.max(cur.streak, Number(inc.streak) || 0);
+              cur.mastered = cur.mastered || Boolean(inc.mastered);
+              if (cur.mastered) {
+                cur.needsReview = false;
+              } else {
+                cur.needsReview = cur.needsReview || Boolean(inc.needsReview);
+              }
+            }
+          });
+          saveProgress();
+          showToast('🔀 現在の学習進捗とマージ復元しました');
+        }
+        renderDashboard();
+      } catch (e) {
+        showToast('❌ JSONの形式が正しくありません。データ内容を確認してください');
+      }
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('resetConfirmBox');
+      if (show) {
+        box.classList.add('visible');
+      } else {
+        box.classList.remove('visible');
+      }
+    }
+
+    function executeResetProgress() {
+      appState = createInitialState();
+      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      toggleResetConfirm(false);
+      document.getElementById('jsonArea').value = '';
+      renderDashboard();
+      updateFilterCount();
+      showToast('🗑️ すべての学習進捗とログをリセットしました');
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', function() {
+      renderDashboard();
+      updateFilterCount();
+    });
+  </script>
+</body>
+</html>
